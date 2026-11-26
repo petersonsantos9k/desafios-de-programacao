@@ -10,7 +10,8 @@ df.columns = df.columns.str.replace('\n', ' ', regex=False)
 
 # Medidas de tendência central
 mean_score = df['Ladder'].mean()
-median_gdp = df['Log of GDP per capita'].median()
+df.rename(columns={'Log of GDP per capita': 'PIB per capita'}, inplace=True)
+median_pib = df['PIB per capita'].median()
 mode_social_support = df['Social support'].mode()[0]
 
 # Medidas de dispersão
